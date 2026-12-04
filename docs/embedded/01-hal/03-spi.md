@@ -121,7 +121,7 @@ HAL_StatusTypeDef SPI_Demo_Read(SPI_HandleTypeDef *hspi, GPIO_TypeDef *cs_port,
 
 **解析：**接收 `XX 01 2C` 时，忽略命令阶段的 `XX`，得到 300。CPOL、CPHA、位序、最高时钟、片选建立时间均需按器件手册配置。本例未添加器件特定的片选延时。
 
-**对照本工程：**`dvc_nrf24l01.cpp` 中的 `NRF24L01_SPI_SwapByte()` 使用 GPIO 模拟 SPI，并非 `HAL_SPI_TransmitReceive()`；`NRF24L01_ReadReg()` 等设备函数还负责命令和片选。硬件 SPI API 属于可学习的通用接口，不代表工程已启用硬件 SPI。
+> **工程实践建议**：除了硬件 SPI（`HAL_SPI_TransmitReceive`），部分低速传感器或引脚受限场景也会使用 GPIO 软件模拟 SPI。硬件 SPI 速度更高且支持 DMA，但前提是必须在 CubeMX 中正确启用 SPI 外设并核对 CPOL/CPHA 模式与最高时钟频率。
 
 ### 执行过程
 

@@ -8,10 +8,10 @@
 
 | 阶段 | 模块 | 核心内容 | 入口 |
 | :---: | :--- | :--- | :--- |
-| **01** | **STM32 HAL 外设基础**（9 篇） | 信号与帧基础、UART/DMA、I2C、SPI、RS485、GPIO、TIM/PWM、ADC、时基解析 | [从信号与帧开始](01-hal/00-bus-basics.md) |
-| **02** | **CAN 与 FDCAN 专题**（5 篇） | bxCAN 基础、FDCAN 初始化与消息 RAM、过滤器、FIFO 中断、错误恢复、工程调用链 | [进入 CAN/FDCAN](02-can-fdcan/01-can-bxcan.md) |
-| **03** | **FreeRTOS / CMSIS-V2**（18 讲 + 速查） | 从裸机到 H723 多任务调度、内存栈、队列、信号量、互斥锁、事件标志与综合实验 | [进入 CMSIS-V2](03-cmsis-v2/01_学习准备.md) |
-| **04** | **PID 控制算法**（4 篇） | 离散闭环原理、C++ PID 参数接口与改进项、速度环/多环调参、`alg_pid` 源码注释 | [进入 PID 算法](04-pid/01-principle.md) |
+| **01** | **STM32 HAL 外设基础**（速查 + 9 篇） | 一页函数速查、信号与帧基础、UART/DMA、I2C、SPI、RS485、GPIO、TIM/PWM、ADC、时基解析 | [HAL 一页速查手册](01-hal/cheatsheet.md) |
+| **02** | **CAN 与 FDCAN 专题**（速查 + 5 篇） | 一页函数速查、bxCAN 基础、FDCAN 初始化与消息 RAM、过滤器、FIFO 中断、错误恢复 | [CAN / FDCAN 速查](02-can-fdcan/cheatsheet.md) |
+| **03** | **FreeRTOS / CMSIS-V2**（速查 + 18 讲） | 一页 RTOS2 函数速查、任务调度、内存栈、队列、信号量、互斥锁、事件标志与实战 | [CMSIS-RTOS2 速查](03-cmsis-v2/cheatsheet.md) |
+| **04** | **PID 控制算法**（速查 + 4 篇） | 公式与调参口诀速查、离散闭环原理、通用 C/C++ PID 实现与多环串级调参 | [PID 公式与调参速查](04-pid/cheatsheet.md) |
 | **05** | **实战与开源参考** | 华南理工 R1/R2、达妙 MC02 等参考工程拆解，以及自己的 Robocon 实战复盘 | [开源参考索引](../references/open-source.md) |
 
 ## 如何自己修改这些笔记？

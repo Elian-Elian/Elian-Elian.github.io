@@ -1,12 +1,12 @@
-# 05 · Robocon 工程调用链与收发实验
+# 05 · FDCAN 工程分层调用链与完整收发实验
 
 ---
 
-## 01 Robocon-Elian 实际 CAN 调用链
+## 01 典型多设备工程的 CAN 分层架构
 
 ### 学习目标与问题场景
 
-同一个工程里有MX_FDCAN1_Init、CAN_Init、CAN1_Callback和电机CAN_RxCpltCallback，它们分属不同层，不能因为名字相似就当成重复初始化或重复接收。
+在实际 STM32 多设备项目中，通常会同时看到 `MX_FDCAN1_Init`、`CAN_Init`、总线接收回调以及具体设备的 `RxCallback`，它们分属 HAL 底层、驱动封装层与设备协议层，不能因为名字相似就当成重复初始化或重复接收。
 
 ### 已配置与已接入业务
 
@@ -78,8 +78,8 @@ CAN1业务回调先检查标准数据帧，再按达妙反馈ID分发。CAN3先�
 
 以下为独立封装的调用方式，id和data已由实际协议准备：
 
-```cpp
-#include "1_Middleware/Driver/CAN/drv_can.h"
+```c
+#include "drv_can.h"
 
 bool Demo_Submit(FDCAN_HandleTypeDef *hfdcan, uint16_t id, uint8_t *data)
 {
@@ -87,21 +87,21 @@ bool Demo_Submit(FDCAN_HandleTypeDef *hfdcan, uint16_t id, uint8_t *data)
 }
 ```
 
-返回true只表明这次提交被HAL接受；设备在线、故障、使能和执行效果应另外判断。
+返回 `true` 只表明这次提交被 HAL 接受；设备在线、故障、使能和执行效果应另外判断。
 
-### 现有周期函数与错误处理
+### 周期发送与总线错误恢复
 
-drv_can.cpp保留TIM_100us_CAN_PeriodElapsedCallback和TIM_1ms_CAN_PeriodElapsedCallback。函数名说明设计用途，不足以证明当前任务以该周期调用；应继续查任务调度入口。不要把里面保留的发送示例当成全部电机都按1ms在运行。
+实际驱动层常会配合定时器或 RTOS 周期任务统一发送控制帧；切勿仅凭函数名臆断发送频率，应以实际调度入口（定时器周期或 `osDelayUntil`）为准。
 
-当前HAL_FDCAN_ErrorStatusCallback在BUS_OFF事件中执行Stop/Start。没有因此证明总线根因被消除，恢复过程中也必须维持应用掉线保护。
+在 `HAL_FDCAN_ErrorStatusCallback` 中检测到 `BUS_OFF` 事件时，可以执行 Stop/Start 尝试恢复通信，但恢复期间仍须维持应用层的掉线保护与安全停机逻辑。
 
-### 配置步骤、常见错误与练习
+### 推荐阅读与排查顺序
 
-阅读顺序建议：Core/Src/fdcan.c → drv_can.h/.cpp → tsk_config_and_callback.cpp → 具体电机驱动。修改外设配置前同时检查.ioc、main.h和生成源文件。
+排查 CAN 通信问题时，建议沿着 **CubeMX 生成文件 (`fdcan.c`) → 通用驱动封装 (`drv_can`) → 回调分发入口 → 具体设备协议解析** 逐层检查；修改外设参数前同步核对 `.ioc` 与时钟树配置。
 
-**问题：**为什么CAN_Init接收函数指针，而不在内部写死所有电机解析？
+**问题：**为什么驱动层初始化通常接收回调指针，而不在内部写死所有设备解析？
 
-**答案：**驱动负责通用收发，业务回调负责设备分发，电机类负责协议解析。保留这条已有调用链更容易对照参考工程阅读。
+**答案：**驱动层只负责通用收发，业务回调负责按 ID 分发，设备类负责各自协议解析，这样新增或替换外设时无需改动底层驱动。
 
 ---
 
@@ -123,7 +123,7 @@ drv_can.cpp保留TIM_100us_CAN_PeriodElapsedCallback和TIM_1ms_CAN_PeriodElapsed
 
 ### 配置步骤
 
-1. 新建或使用独立CubeMX H723教学工程，配置FDCAN1时钟、引脚和位时序，与实验对端一致。
+1. 使用 STM32CubeMX 新建工程，配置 FDCAN1 时钟、引脚和位时序，确保与通信对端波特率一致。
 2. 使用经典CAN模式，至少分配1个标准过滤器、FIFO0接收元素和发送FIFO元素，数据区至少8字节。
 3. 本例采用轮询接收，不开启FIFO0新报文中断，不接入另一个同时取FIFO的驱动。
 4. 正常总线实验要有正确接线、匹配终端及能够ACK的对端；也可先用内部回环验证软件，但回环不证明物理总线可用。
@@ -210,7 +210,7 @@ MX_FDCAN1_Init完成 → Start函数配置过滤并启动 → Send将300拆为01
 
 ### 常见错误与练习
 
-本例Start覆盖过滤器0和全局策略，Read会丢弃非匹配帧，所以只用于独立教学工程。正式多设备项目继续使用已有驱动分发链。不要在已有CAN_Init之后再无条件重复Start。
+本例 `Start` 会覆盖过滤器 0 和全局策略，`Read` 会丢弃非匹配帧，适合独立最小验证工程；在多设备项目中应使用统一的驱动分发链，切勿重复调用 `Start`。
 
 **问题：**把value换成负数，是否可以直接沿用这个协议？
 

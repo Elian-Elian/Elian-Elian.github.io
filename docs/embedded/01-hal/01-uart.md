@@ -162,7 +162,7 @@ void UART_Demo_Poll(UART_HandleTypeDef *huart)
 
 在独立测试的 `while (1)` 中调用 `UART_Demo_Poll(&huart1)`。本例逐字节组帧，可跨多次函数调用接收一帧；损坏帧采用丢弃策略，未实现复杂的滑动重同步。正式工程推荐使用 DMA 接收，再把收到的字节流交给协议解析器。
 
-**对照本工程：**`drv_uart.cpp` 提供 `UART_Init(huart, callback)`、`UART_Reinit(huart)`、`UART_Transmit_Data(huart, data, length)`；最后一个内部启动 DMA。`pro_upper.cpp` 的组帧逻辑可用于理解半帧、粘帧处理。不要把演示 5 字节帧套到工程真实协议上。
+> **工程实践建议**：实际项目中建议把串口初始化、异常重启（`HAL_UART_ErrorCallback` 中清除 ORE 溢出标志并重启接收）与 DMA 发送封装为独立驱动层；接收不定长数据时优先使用 `HAL_UARTEx_ReceiveToIdle_DMA()` + 环形缓冲区，妥善处理半帧与粘包问题。
 
 ### 执行过程
 

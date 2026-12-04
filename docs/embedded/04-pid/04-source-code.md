@@ -4,7 +4,7 @@
 
 ## 源码对照 alg_pid.h
 
-来自当前 Robocon-Elian，只供阅读，未修改。
+经典开源 C++ PID 实现参考（可直接复制到任意 STM32 C++ 工程中使用）。
 
 ```cpp
 /**
@@ -295,7 +295,7 @@ inline void Class_PID::Set_Integral_Error(const float &__Integral_Error)
 
 ## 源码对照 alg_pid.cpp
 
-来自当前 Robocon-Elian，只供阅读，未修改。
+经典开源 C++ PID 实现参考（可直接复制到任意 STM32 C++ 工程中使用）。
 
 ```cpp
 /**

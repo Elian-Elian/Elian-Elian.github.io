@@ -6,7 +6,7 @@
 
 ### 源码依据
 
-以本工程 User_File/1_Middleware/Algorithm/PID/alg_pid.h 和 alg_pid.cpp 为准，文件署名 USTC-RoboWalker、yssickjgd，版本注释为 2023-08-29。不同课程阶段的同名类可能不同，不能仅按类名认为接口完全一致。
+本节以开源电控社区广泛使用的经典 C++ PID 封装 `Class_PID`（`alg_pid.h` / `alg_pid.cpp`，源自 USTC-RoboWalker 开源实现）为例拆解通用接口设计，完整源码见 [第 04 节](04-source-code.md)。
 
 ### Init：参数与作用
 

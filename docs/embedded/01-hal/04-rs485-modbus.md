@@ -157,7 +157,7 @@ HAL_StatusTypeDef RS485_Demo_Read(UART_HandleTypeDef *huart, uint8_t slave,
 
 **本例边界：**异常响应如功能码 `0x83` 通常只有 5 字节，本例定长等待 7 字节会超时，不会把它误认为正常值。正式版本应识别异常码、响应长度、超时残留和总线时序。RTU 帧间至少静默 3.5 字符时间；大于 19200 bit/s 时规范建议采用固定 t1.5=750μs、t3.5=1.75ms，不能一律用 UART IDLE 代替。[Modbus 串行规范 V1.02](https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf)
 
-**对照本工程：**目前 `Core`、`User_File` 中未找到已接入的 RS485 方向控制与 Modbus 驱动。上述是通用教学示例，需要先在 CubeMX 配置实际 UART、DMA/中断或 DE 引脚，再对照收发器供电、电平和接线实现方向函数。
+> **工程实践建议**：接入 RS485 收发器前，请先在 CubeMX 中配置好对应的 UART（含中断或 DMA）及方向控制引脚（DE/RE），并核对收发器的供电电压、总线偏置电阻与终端 120Ω 匹配电阻。
 
 ### 执行过程
 

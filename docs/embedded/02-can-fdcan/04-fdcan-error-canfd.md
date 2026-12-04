@@ -112,7 +112,7 @@ HAL_StatusTypeDef Demo_Read_Diagnostic(FDCAN_HandleTypeDef *hfdcan, Demo_CAN_Dia
 
 ### DLC与实际字节数
 
-本工程本地HAL的宏值如下，仅用于理解本版本；代码应使用宏名，不硬编码移位或数值。
+STM32 HAL 库中常见的 DLC 宏定义如下，实际编码时应直接使用宏名，不要硬编码移位或魔数。
 
 | 实际字节数 | 宏 | 本地编码 |
 |---|---|---|
@@ -168,7 +168,7 @@ bool Demo_Read_Classic_U16(const FDCAN_RxHeaderTypeDef &header, const uint8_t *d
 
 ### 常见错误与练习
 
-当前Robocon-Elian的达妙和VESC链路使用经典CAN。不能为了“升级FD”擅自修改它们的报文格式、ID或长度。
+> **实战提醒**：市面上许多常见电机与电调（如大疆、达妙、VESC 等默认固件）工作在经典 CAN（8 字节）模式下。切勿在未确认对端协议支持的情况下擅自改为 CAN FD 报文格式或修改数据长度。
 
 **问题：**FDCAN_EXTENDED_ID、FDCAN_CLASSIC_CAN、FDCAN_DLC_BYTES_8能一起使用吗？
 

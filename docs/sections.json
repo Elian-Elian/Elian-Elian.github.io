@@ -21,6 +21,10 @@
             "isBook": true,
             "children": [
               {
+                "title": "⚡ HAL 库函数一页速查手册",
+                "path": "embedded/01-hal/cheatsheet.md"
+              },
+              {
                 "title": "00 · 信号、总线与数据帧",
                 "path": "embedded/01-hal/00-bus-basics.md"
               },
@@ -63,6 +67,10 @@
             "isBook": true,
             "children": [
               {
+                "title": "⚡ CAN / FDCAN 常用函数速查",
+                "path": "embedded/02-can-fdcan/cheatsheet.md"
+              },
+              {
                 "title": "01 · CAN 总线与 bxCAN",
                 "path": "embedded/02-can-fdcan/01-can-bxcan.md"
               },
@@ -79,7 +87,7 @@
                 "path": "embedded/02-can-fdcan/04-fdcan-error-canfd.md"
               },
               {
-                "title": "05 · Robocon 工程实践",
+                "title": "05 · 分层架构与收发实验",
                 "path": "embedded/02-can-fdcan/05-project-practice.md"
               }
             ]
@@ -88,6 +96,10 @@
             "title": "03 · FreeRTOS / CMSIS-V2",
             "isBook": true,
             "children": [
+              {
+                "title": "⚡ CMSIS-RTOS2 常用函数速查",
+                "path": "embedded/03-cmsis-v2/cheatsheet.md"
+              },
               {
                 "title": "入门与工程搭建 (01-06)",
                 "children": [
@@ -190,6 +202,10 @@
             "title": "04 · PID 控制算法",
             "isBook": true,
             "children": [
+              {
+                "title": "⚡ PID 公式与调参速查",
+                "path": "embedded/04-pid/cheatsheet.md"
+              },
               {
                 "title": "01 · 闭环与离散 PID 原理",
                 "path": "embedded/04-pid/01-principle.md"
