@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ElianNotes · 文档</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/markdown.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+    <link
+      id="hljs-theme"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css"
+    />
+  </head>
+  <body data-layout="docs">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">
+            ☰
+          </button>
+          <a class="brand" href="index.html">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>ElianNotes</span>
+          </a>
+        </div>
+
+        <div class="search-box">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="全站搜索笔记标题或正文… (Ctrl+K)"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+
+        <nav class="header-nav">
+          <a href="index.html">首页</a>
+          <div id="section-tabs" class="section-tabs"></div>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+            <span class="theme-icon">◐</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <div class="docs-layout">
+      <aside id="site-sidebar" class="sidebar" aria-label="文档导航">
+        <div class="sidebar-loading">正在加载目录…</div>
+      </aside>
+
+      <main class="content">
+        <div class="doc-meta-bar">
+          <nav id="doc-breadcrumb" class="doc-breadcrumb" aria-label="当前位置"></nav>
+          <button id="copy-doc-path" class="doc-path-btn" type="button" title="复制本地 Markdown 文件路径，方便自己打开编辑">
+            <span id="doc-path-text">docs/...</span>
+          </button>
+        </div>
+        <article id="doc" class="md doc-article">
+          <div class="loading">正在加载文档…</div>
+        </article>
+
+        <nav id="doc-pager" class="doc-pager" aria-label="上下篇导航"></nav>
+      </main>
+
+      <aside id="site-toc" class="toc" aria-label="本页目录">
+        <div class="toc-title">本页目录</div>
+        <div id="toc-items"></div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>ElianNotes · 纯静态知识库</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js" defer></script>
+    <script type="module" src="assets/js/docs.js"></script>
+  </body>
+</html>

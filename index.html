@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ElianNotes · 个人学习知识库</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body data-layout="home">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>ElianNotes</span>
+        </a>
+        <nav class="header-nav">
+          <a href="docs.html?section=embedded">嵌入式软件</a>
+          <a href="docs.html?section=projects">实战与赛题</a>
+          <a href="docs.html?section=references">参考与指南</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+            <span class="theme-icon">◐</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <section class="hero">
+        <div class="hero-badge">ElianNotes · 个人学习知识库</div>
+        <h1>从底层外设到整车电控的系统笔记</h1>
+        <p class="hero-desc">
+          聚焦 STM32 嵌入式软件、CAN/FDCAN 总线、FreeRTOS/CMSIS-V2 多任务、PID 控制算法与 Robocon 工程实战。
+          纯静态 Markdown 驱动，支持数学公式、代码高亮与全站检索。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="docs.html?section=embedded">进入嵌入式软件 →</a>
+          <a class="btn btn-secondary" href="docs.html?section=references&doc=references/open-source.md">开源参考工程</a>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <a class="feature-card" href="docs.html?section=embedded&doc=embedded/roadmap.md">
+          <h3>🧭 嵌软学习路线</h3>
+          <p>从 HAL 外设到多任务与闭环控制的推荐阅读顺序与总览。</p>
+        </a>
+        <a class="feature-card" href="docs.html?section=embedded&doc=embedded/01-hal/00-bus-basics.md">
+          <h3>🔌 STM32 HAL 外设基础</h3>
+          <p>9 篇精炼章节：UART/DMA、I2C、SPI、RS485、GPIO、TIM/PWM、ADC 与时基解析。</p>
+        </a>
+        <a class="feature-card" href="docs.html?section=embedded&doc=embedded/02-can-fdcan/01-can-bxcan.md">
+          <h3>🚌 CAN 与 FDCAN 专题</h3>
+          <p>5 篇整合笔记：bxCAN、FDCAN 消息 RAM、过滤器、FIFO 中断、错误恢复与工程链。</p>
+        </a>
+        <a class="feature-card" href="docs.html?section=embedded&doc=embedded/03-cmsis-v2/01_学习准备.md">
+          <h3>⚙️ FreeRTOS / CMSIS-V2</h3>
+          <p>18 讲从裸机过渡到 STM32H723 多任务调度、队列、信号量、互斥锁与综合实验。</p>
+        </a>
+        <a class="feature-card" href="docs.html?section=embedded&doc=embedded/04-pid/01-principle.md">
+          <h3>🎯 PID 控制算法</h3>
+          <p>4 篇系统整理：离散闭环原理、C++ PID 源码接口拆解、多环调参与完整注释。</p>
+        </a>
+        <a class="feature-card" href="docs.html?section=references&doc=references/open-source.md">
+          <h3>📦 开源参考与部署指南</h3>
+          <p>华南理工 R1/R2、达妙 MC02 等参考工程拆解，以及 GitHub Pages 上线教程。</p>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>ElianNotes · 基于纯静态 HTML + Markdown + KaTeX 构建</p>
+    </footer>
+
+    <script type="module" src="assets/js/theme.js"></script>
+  </body>
+</html>

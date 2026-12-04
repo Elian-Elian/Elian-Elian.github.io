@@ -1,0 +1,268 @@
+[
+  {
+    "id": "embedded",
+    "title": "嵌入式软件",
+    "defaultDoc": "embedded/roadmap.md",
+    "groups": [
+      {
+        "title": "导读",
+        "items": [
+          {
+            "title": "🧭 嵌入式软件学习路线",
+            "path": "embedded/roadmap.md"
+          }
+        ]
+      },
+      {
+        "title": "核心教程（点击展开）",
+        "items": [
+          {
+            "title": "01 · STM32 HAL 外设基础",
+            "isBook": true,
+            "children": [
+              {
+                "title": "00 · 信号、总线与数据帧",
+                "path": "embedded/01-hal/00-bus-basics.md"
+              },
+              {
+                "title": "01 · UART 串口",
+                "path": "embedded/01-hal/01-uart.md"
+              },
+              {
+                "title": "02 · I2C 总线",
+                "path": "embedded/01-hal/02-i2c.md"
+              },
+              {
+                "title": "03 · SPI 总线",
+                "path": "embedded/01-hal/03-spi.md"
+              },
+              {
+                "title": "04 · RS485 与 Modbus",
+                "path": "embedded/01-hal/04-rs485-modbus.md"
+              },
+              {
+                "title": "05 · GPIO 与外部中断",
+                "path": "embedded/01-hal/05-gpio-exti.md"
+              },
+              {
+                "title": "06 · TIM 定时器与 PWM",
+                "path": "embedded/01-hal/06-tim-pwm.md"
+              },
+              {
+                "title": "07 · ADC 采样",
+                "path": "embedded/01-hal/07-adc.md"
+              },
+              {
+                "title": "08 · 时基与数据解析",
+                "path": "embedded/01-hal/08-tick-parser.md"
+              }
+            ]
+          },
+          {
+            "title": "02 · CAN 与 FDCAN 专题",
+            "isBook": true,
+            "children": [
+              {
+                "title": "01 · CAN 总线与 bxCAN",
+                "path": "embedded/02-can-fdcan/01-can-bxcan.md"
+              },
+              {
+                "title": "02 · FDCAN 初始化与过滤",
+                "path": "embedded/02-can-fdcan/02-fdcan-init-filter.md"
+              },
+              {
+                "title": "03 · FDCAN 发送与 FIFO 接收",
+                "path": "embedded/02-can-fdcan/03-fdcan-tx-rx.md"
+              },
+              {
+                "title": "04 · 错误恢复与 CAN FD",
+                "path": "embedded/02-can-fdcan/04-fdcan-error-canfd.md"
+              },
+              {
+                "title": "05 · Robocon 工程实践",
+                "path": "embedded/02-can-fdcan/05-project-practice.md"
+              }
+            ]
+          },
+          {
+            "title": "03 · FreeRTOS / CMSIS-V2",
+            "isBook": true,
+            "children": [
+              {
+                "title": "入门与工程搭建 (01-06)",
+                "children": [
+                  {
+                    "title": "01 · 学习准备",
+                    "path": "embedded/03-cmsis-v2/01_学习准备.md"
+                  },
+                  {
+                    "title": "02 · 从裸机到多任务",
+                    "path": "embedded/03-cmsis-v2/02_从裸机到多任务.md"
+                  },
+                  {
+                    "title": "03 · FreeRTOS CMSIS与CubeMX",
+                    "path": "embedded/03-cmsis-v2/03_FreeRTOS_CMSIS与CubeMX.md"
+                  },
+                  {
+                    "title": "04 · 创建H723教学工程",
+                    "path": "embedded/03-cmsis-v2/04_创建H723教学工程.md"
+                  },
+                  {
+                    "title": "05 · 启动过程",
+                    "path": "embedded/03-cmsis-v2/05_启动过程.md"
+                  },
+                  {
+                    "title": "06 · 第一个多任务实验",
+                    "path": "embedded/03-cmsis-v2/06_第一个多任务实验.md"
+                  }
+                ]
+              },
+              {
+                "title": "任务调度与内存 (07-09)",
+                "children": [
+                  {
+                    "title": "07 · 任务调度与状态",
+                    "path": "embedded/03-cmsis-v2/07_任务调度与状态.md"
+                  },
+                  {
+                    "title": "08 · 延时与周期任务",
+                    "path": "embedded/03-cmsis-v2/08_延时与周期任务.md"
+                  },
+                  {
+                    "title": "09 · 栈与内存",
+                    "path": "embedded/03-cmsis-v2/09_栈与内存.md"
+                  }
+                ]
+              },
+              {
+                "title": "通信与同步机制 (10-14)",
+                "children": [
+                  {
+                    "title": "10 · 消息队列",
+                    "path": "embedded/03-cmsis-v2/10_消息队列.md"
+                  },
+                  {
+                    "title": "11 · 信号量",
+                    "path": "embedded/03-cmsis-v2/11_信号量.md"
+                  },
+                  {
+                    "title": "12 · 互斥锁",
+                    "path": "embedded/03-cmsis-v2/12_互斥锁.md"
+                  },
+                  {
+                    "title": "13 · 线程标志与事件标志",
+                    "path": "embedded/03-cmsis-v2/13_线程标志与事件标志.md"
+                  },
+                  {
+                    "title": "14 · 软件定时器",
+                    "path": "embedded/03-cmsis-v2/14_软件定时器.md"
+                  }
+                ]
+              },
+              {
+                "title": "中断、H723 与实战 (15-18)",
+                "children": [
+                  {
+                    "title": "15 · 中断与任务协作",
+                    "path": "embedded/03-cmsis-v2/15_中断与任务协作.md"
+                  },
+                  {
+                    "title": "16 · H723工程注意事项",
+                    "path": "embedded/03-cmsis-v2/16_H723工程注意事项.md"
+                  },
+                  {
+                    "title": "17 · 调试与故障排查",
+                    "path": "embedded/03-cmsis-v2/17_调试与故障排查.md"
+                  },
+                  {
+                    "title": "18 · 综合实验",
+                    "path": "embedded/03-cmsis-v2/18_综合实验.md"
+                  }
+                ]
+              },
+              {
+                "title": "附录 · API 速查对照",
+                "path": "embedded/03-cmsis-v2/api-cheatsheet.md"
+              }
+            ]
+          },
+          {
+            "title": "04 · PID 控制算法",
+            "isBook": true,
+            "children": [
+              {
+                "title": "01 · 闭环与离散 PID 原理",
+                "path": "embedded/04-pid/01-principle.md"
+              },
+              {
+                "title": "02 · 参数接口与改进项",
+                "path": "embedded/04-pid/02-interface-impl.md"
+              },
+              {
+                "title": "03 · 仿真、多环与调参",
+                "path": "embedded/04-pid/03-tuning-practice.md"
+              },
+              {
+                "title": "04 · alg_pid 完整源码",
+                "path": "embedded/04-pid/04-source-code.md"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "实战与赛题",
+    "defaultDoc": "projects/index.md",
+    "groups": [
+      {
+        "title": "Robocon 与工程复盘",
+        "items": [
+          {
+            "title": "实战与赛题总览",
+            "path": "projects/index.md"
+          },
+          {
+            "title": "示例：线性代数与控制基础",
+            "path": "notes/sample-note.md"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "references",
+    "title": "参考与指南",
+    "defaultDoc": "references/open-source.md",
+    "groups": [
+      {
+        "title": "开源参考工程",
+        "items": [
+          {
+            "title": "开源参考工程索引",
+            "path": "references/open-source.md"
+          }
+        ]
+      },
+      {
+        "title": "ElianNotes 使用指南",
+        "items": [
+          {
+            "title": "如何自己修改与新增笔记",
+            "path": "intro.md"
+          },
+          {
+            "title": "Markdown 与公式示例",
+            "path": "guide/markdown-syntax.md"
+          },
+          {
+            "title": "免费部署到 GitHub Pages",
+            "path": "guide/deploy.md"
+          }
+        ]
+      }
+    ]
+  }
+]
